@@ -6,9 +6,20 @@
 
 <p align="center"><img src="docs/images/zh-walkthrough.gif" alt="从首页走到凑齐费用" width="300"></p>
 
-| 1. 加猫 | 2. 同一只吗 | 3. 核对名单 | 4. 一起分担 |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/images/zh-1-home.png" alt="首页" width="200"> | <img src="docs/images/zh-2-question.png" alt="两张猫照片，下面是同一只、不同的猫、不确定" width="200"> | <img src="docs/images/zh-3-check.png" alt="猫的名单，不确定的排在前面" width="200"> | <img src="docs/images/zh-4-fund.png" alt="众筹页，凑齐费用的猫变成彩色" width="200"> |
+<table>
+  <tr>
+    <th width="25%">1. 加猫</th>
+    <th width="25%">2. 同一只吗</th>
+    <th width="25%">3. 核对名单</th>
+    <th width="25%">4. 一起分担</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="docs/images/zh-1-home.png" alt="首页" width="100%"></td>
+    <td align="center" valign="top"><img src="docs/images/zh-2-question.png" alt="两张猫照片，下面是同一只、不同的猫、不确定" width="100%"></td>
+    <td align="center" valign="top"><img src="docs/images/zh-3-check.png" alt="猫的名单，不确定的排在前面" width="100%"></td>
+    <td align="center" valign="top"><img src="docs/images/zh-4-fund.png" alt="众筹页，凑齐费用的猫变成彩色" width="100%"></td>
+  </tr>
+</table>
 
 邻居给常喂的街猫拍照，AI 提示哪些照片可能是同一只猫，由人确认，得出猫的数量和绝育预算，再一起众筹。
 

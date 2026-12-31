@@ -20,22 +20,38 @@ Aunty Lim and Farid feed cats in the same back lane. Some of their cats are the 
 
 ## How it works
 
-| 1. Add cats | 2. Same cat? | 3. Check the list | 4. Share the bill |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/images/en-1-home.png" alt="Home page" width="200"> | <img src="docs/images/en-2-question.png" alt="Two cat photos side by side with the buttons Same cat, Different cats and Not sure" width="200"> | <img src="docs/images/en-3-check.png" alt="The list of cats, with the uncertain ones first" width="200"> | <img src="docs/images/en-4-fund.png" alt="The fund page, where a paid cat's photo turns to colour" width="200"> |
-| Each feeder adds one photo per cat they know. | A model in the browser asks up to 7 questions about likely repeats. | People join, split and correct the groups. Their list always beats the model's. | A cat's photo turns to colour when its bill is covered. |
+<table>
+  <tr>
+    <th width="25%">1. Add cats</th>
+    <th width="25%">2. Same cat?</th>
+    <th width="25%">3. Check the list</th>
+    <th width="25%">4. Share the bill</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="docs/images/en-1-home.png" alt="Home page" width="100%"></td>
+    <td align="center" valign="top"><img src="docs/images/en-2-question.png" alt="Two cat photos side by side with the buttons Same cat, Different cats and Not sure" width="100%"></td>
+    <td align="center" valign="top"><img src="docs/images/en-3-check.png" alt="The list of cats, with the uncertain ones first" width="100%"></td>
+    <td align="center" valign="top"><img src="docs/images/en-4-fund.png" alt="The fund page, where a paid cat's photo turns to colour" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">Each feeder adds one photo per cat they know.</td>
+    <td align="center" valign="top">A model in the browser asks up to 7 questions about likely repeats.</td>
+    <td align="center" valign="top">People join, split and correct the groups. Their list always beats the model's.</td>
+    <td align="center" valign="top">A cat's photo turns to colour when its bill is covered.</td>
+  </tr>
+</table>
 
 The clinic, using its own link, adds an after-surgery photo before a bill is paid, and everyone who gave sees before and after. A bank fee and an optional tip for the website are shown separately.
 
 ```mermaid
 flowchart LR
-  A[Feeders' photos] --> B[Find the cat<br/>YOLOX-nano]
-  B --> C[Describe the cat<br/>DINOv2-S and our layer]
-  C --> D{Same cat?<br/>people answer}
-  D --> E[One list,<br/>corrected by people]
-  E --> F[Neighbours give<br/>simulated]
-  F --> G[Clinic adds<br/>an after photo]
-  G --> H[Bill is paid<br/>simulated]
+  A["Feeders' photos"] --> B["Find the cat<br/>YOLOX-nano"]
+  B --> C["Describe the cat<br/>DINOv2-S and our layer"]
+  C --> D{"Same cat?<br/>people answer"}
+  D --> E["One list,<br/>corrected by people"]
+  E --> F["Neighbours give<br/>simulated"]
+  F --> G["Clinic adds<br/>an after photo"]
+  G --> H["Bill is paid<br/>simulated"]
 ```
 
 ## Run it
