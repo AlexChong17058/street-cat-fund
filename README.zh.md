@@ -4,6 +4,8 @@
 
 [English](README.md)
 
+**🐈 [马上试：street-cat-fund.pages.dev](https://street-cat-fund.pages.dev/)**　点“先看例子”就能玩，不用注册，加的照片只留在你的设备里。
+
 <p align="center"><img src="docs/images/zh-walkthrough.gif" alt="从首页走到凑齐费用" width="300"></p>
 
 <table>

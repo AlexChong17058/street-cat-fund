@@ -9,6 +9,9 @@
 
 <p align="center"><b>Neighbours who feed street cats agree on one list of cats, then share the neutering bill cat by cat.</b><br><a href="README.zh.md">中文说明</a></p>
 
+<h3 align="center">🐈 <a href="https://street-cat-fund.pages.dev/">Try it now: street-cat-fund.pages.dev</a></h3>
+<p align="center">Tap <b>See an example</b>. No sign-up, and photos you add stay on your device.</p>
+
 > [!NOTE]
 > An independent entry for the PetFinder.my AI Fur Good hackathon, not an official PetFinder.my or SPCA page. **All payments and clinics are simulated.**
 
@@ -55,6 +58,8 @@ flowchart LR
 ```
 
 ## Run it
+
+The [live demo](https://street-cat-fund.pages.dev/) is the one-device version on Cloudflare Pages. To run it yourself:
 
 One device, no server:
 
