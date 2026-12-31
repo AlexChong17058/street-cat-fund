@@ -1,10 +1,10 @@
 <p align="center"><img src="docs/images/banner.png" alt="Street Cat Fund: seven cartoon cats in front of a row of Malaysian shophouses" width="100%"></p>
 
 <p align="center">
-  <img alt="Contest: AI Fur Good" src="https://img.shields.io/badge/contest-AI_Fur_Good-f6a63a">
-  <img alt="Model runs in the browser" src="https://img.shields.io/badge/model-runs_in_your_browser-0c5a63">
-  <img alt="Languages: English, Malay, Chinese" src="https://img.shields.io/badge/languages-EN_·_BM_·_中文-8a3a1f">
-  <a href="LICENSE"><img alt="Code licence: MIT" src="https://img.shields.io/badge/code-MIT-444"></a>
+  <img alt="Contest: AI Fur Good" src="docs/images/badge-contest.svg">
+  <img alt="Model runs in the browser" src="docs/images/badge-model.svg">
+  <img alt="Languages: English, Malay, Chinese" src="docs/images/badge-languages.svg">
+  <a href="LICENSE"><img alt="Code licence: MIT" src="docs/images/badge-licence.svg"></a>
 </p>
 
 <p align="center"><b>Neighbours who feed street cats agree on one list of cats, then share the neutering bill cat by cat.</b><br><a href="README.zh.md">中文说明</a></p>
