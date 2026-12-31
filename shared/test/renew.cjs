@@ -1,0 +1,9 @@
+// Photos saved by an older version are described again; names, answers and lists stay. Also: "not sure" passes a question on to a neighbour (see phones.cjs for the shared part).
+const {chromium}=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');const U=process.env.URL||'http://localhost:8787/';let bad=0;const ok=(n,c,x='')=>{if(!c)bad++;console.log(c?'ok  ':'FAIL',n,x)};
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']}),p=await(await b.newContext({viewport:{width:390,height:760},locale:'zh-CN'})).newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
+const idle=()=>p.waitForFunction(()=>document.querySelectorAll('.cat').length==15&&!document.body.classList.contains('busy'),null,{timeout:60000}),get=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('street-cat-fund-1')));
+await p.goto(U);await p.click('#try');await idle();await p.click('#find');ok('the question shows the cat close up',await p.locator('.pair .cutout').count()==2);await p.click('#yes');await p.click('#back');await idle();const a=await get();
+await p.evaluate(()=>{const k='street-cat-fund-1',s=JSON.parse(localStorage.getItem(k));delete s.eye;s.cats.forEach(c=>{c.emb=c.emb.map(()=>.1);delete c.box});localStorage.setItem(k,JSON.stringify(s))});
+await p.reload();await p.waitForFunction(()=>JSON.parse(localStorage.getItem('street-cat-fund-1')).eye===2,null,{timeout:70000});const z=await get(),cos=z.cats.map((c,i)=>c.emb.reduce((s,v,k)=>s+v*a.cats[i].emb[k],0));
+ok('old photos are described again',Math.min(...cos)>.93,Math.min(...cos).toFixed(3));ok('answers and names stay',z.answers.length==1&&z.feeders.length==3&&z.cats.every(c=>c.box));
+ok('no script errors',!errs.length,errs.join());console.log(bad?bad+' FAILED':'all passed');await b.close();process.exit(bad?1:0)})();

@@ -1,0 +1,7 @@
+const {chromium}=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright'),fs=require('fs');
+let src=fs.readFileSync('/root/share/app/vision.js','utf8');const cut=(a,b)=>{if(src.split(a).length!==2)throw a;src=src.replace(a,b)};
+cut('(await glance(im, box, flip)).forEach((v, i) => e[i] += v);','raws.push(Array.from(await glance(im, box, flip), v => +v.toFixed(6)));');cut('e = new Float32Array(768);','raws = [];');cut('    let n = 0; for (const t of e) n += t * t; n = Math.sqrt(n);','    return raws; let n = 0, e = [];');cut('await crowd(im)','1');
+(async()=>{const L=JSON.parse(fs.readFileSync('/tmp/rawlist.json')),out={};const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+await Promise.all([0,1,2,3].map(async w=>{const p=await b.newPage();await p.route('**/vision.js*',r=>r.fulfill({contentType:'text/javascript',body:src}));await p.goto('http://localhost:8787/');await p.evaluate(()=>Vision.load(()=>{}));
+for(let i=w;i<L.length;i+=4){const u='data:image/jpeg;base64,'+fs.readFileSync(L[i]).toString('base64');out[L[i]]=await p.evaluate(async u=>{const im=await createImageBitmap(await (await fetch(u)).blob(),{imageOrientation:'from-image'}),r=await Vision.read(im);return {found:r.found,raw:r.emb,box:r.box}},u)}}));
+fs.writeFileSync('/tmp/raw.json',JSON.stringify(out));console.log(Object.keys(out).length);await b.close()})()

@@ -1,0 +1,17 @@
+const {chromium}=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const p=await b.newPage({viewport:{width:1100,height:900}});const errs=[];
+p.on('console',m=>m.type()=='error'&&errs.push(m.text().slice(0,200)));p.on('pageerror',e=>errs.push('PE '+e.message));
+await p.goto('http://127.0.0.1:8123/');await p.waitForTimeout(1500);await p.screenshot({path:'/root/reid/s0.png',fullPage:true});const t0=Date.now();await p.click('#try');await p.waitForFunction(()=>document.querySelectorAll('.cat').length==15&&!document.querySelector('#find').disabled,null,{timeout:150000});console.log('sample s',(Date.now()-t0)/1e3);
+const cats=await p.evaluate(()=>JSON.parse(localStorage['street-cat-fund-1']).cats.map(c=>({emb:c.emb,found:c.found})));fs.writeFileSync('/root/reid/js_emb.json',JSON.stringify(cats));
+await p.screenshot({path:'/root/reid/s1.png'});const truth=JSON.parse(fs.readFileSync('/root/reid/demo_truth.json')).map(x=>x.truth);
+await p.click('#find');let n=0;while(await p.$('#yes')){if(n==0)await p.screenshot({path:'/root/reid/s2.png'});
+ const [i,j]=await p.evaluate(()=>{const c=JSON.parse(localStorage['street-cat-fund-1']).cats;return [...document.querySelectorAll('.pair img')].map(x=>c.findIndex(k=>k.src==x.src))});await p.click(truth[i]==truth[j]?'#yes':'#no');n++;if(n>12)break}
+console.log('questions',n);await p.click('#budget');console.log('count',await p.textContent('#count'),await p.textContent('#range'),await p.textContent('#goal'),'truth',new Set(truth).size);await p.screenshot({path:'/root/reid/s3.png',fullPage:true});
+await p.click('#fund');for(let k=0;k<11;k++)await p.click('#pledge');await p.click('.confirm');console.log('lit',await p.locator('.wall .lit').count(),'of',await p.locator('.wall figure').count());await p.screenshot({path:'/root/reid/s4.png',fullPage:true});for(let k=0;k<30&&await p.$('#pledge');k++)await p.click('#pledge');console.log(await p.textContent('#raised'),await p.textContent('#funded'));await p.click('.confirm');console.log(await p.textContent('#bal'));
+await p.click('#bar .lang');
+await p.setViewportSize({width:360,height:760});for(let v=4;v>=0;v--){await p.click(`#nav button:nth-child(${v+1})`);await p.screenshot({path:`/root/reid/m${v}.png`});console.log('view',v,'overflow',await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth))}
+await p.reload();console.log('restored cats',await p.evaluate(()=>JSON.parse(localStorage['street-cat-fund-1']).cats.length));
+// fresh inputs: non-cat, junk file, >1 cat
+await p.click('#resume');fs.writeFileSync('/tmp/junk.jpg','nope');await p.setInputFiles('#p-f1','/tmp/junk.jpg');await p.waitForFunction(()=>!document.querySelector('#find').disabled&&document.querySelector('#say').textContent,null,{timeout:60000});console.log('junk:',await p.textContent('#say'));
+await p.setInputFiles('#p-f1','/root/reid/s3.png');await p.waitForFunction(()=>document.querySelectorAll('.cat').length==16&&!document.querySelector('#find').disabled,null,{timeout:60000});console.log('screenshot flagged found=',await p.evaluate(()=>JSON.parse(localStorage['street-cat-fund-1']).cats.at(-1).found));
+await p.click('#clear');await p.click('#clear');console.log('cleared',await p.locator('.cat').count());console.log('errors',errs.filter(e=>!/ERR_FAILED/.test(e)));await b.close()})().catch(e=>{console.error(e);process.exit(1)})

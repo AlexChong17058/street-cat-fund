@@ -1,0 +1,2 @@
+const {sim,mean,P,Ls,E,TW,O,CAL0}=require('./stop.cjs');const o=TW.flatMap((t,i)=>{Object.assign(E.CAL,CAL0,{a:t.a,b:t.b});return sim(t.test,40,15,i+30)});const i=Ls.indexOf(8);
+console.log('taiwan test cats: MAE',mean(o,x=>Math.abs(x.P[0]-x.k)).toFixed(2),'w1',mean(o,x=>+(Math.abs(x.P[0]-x.k)<=1)).toFixed(2),'range 4/0',mean(o,x=>+(x.L[0]<=x.k&&x.k<=x.h)).toFixed(2),'range 8/0',mean(o,x=>+(x.L[i]<=x.k&&x.k<=x.h)).toFixed(2),'width',mean(o,x=>x.h-x.L[0]).toFixed(1),'to',mean(o,x=>x.h-x.L[i]).toFixed(1));

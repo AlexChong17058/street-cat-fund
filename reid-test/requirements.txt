@@ -1,0 +1,9 @@
+torch
+torchvision
+timm
+onnxruntime
+scikit-learn
+numpy
+pillow
+requests
+remotezip

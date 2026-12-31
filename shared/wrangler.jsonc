@@ -1,0 +1,8 @@
+{
+  "name": "street-cat-fund",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "../app", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "street-cat-fund", "database_id": "filled-in-when-the-database-is-created" }],
+  "triggers": { "crons": ["17 19 * * *"] }
+}

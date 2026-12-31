@@ -1,0 +1,16 @@
+{
+  "name": "street-cat-fund",
+  "version": "1.0.0",
+  "description": "Shared alleys: Cloudflare Worker and tests",
+  "scripts": {
+    "db": "wrangler d1 execute street-cat-fund --local --file schema.sql",
+    "dev": "wrangler dev --port 8787 --local",
+    "test": "node test/api.mjs && node test/replay.cjs && node test/solo.cjs && node test/alone.cjs && node test/phones.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
