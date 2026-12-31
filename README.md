@@ -1,17 +1,42 @@
-# Street Cat Fund
+<p align="center"><img src="docs/images/banner.png" alt="Street Cat Fund: seven cartoon cats in front of a row of Malaysian shophouses" width="100%"></p>
 
-Neighbours who feed street cats agree on one list of cats, then share the neutering bill cat by cat. An entry for the PetFinder.my AI Fur Good hackathon. It is independent and not an official PetFinder.my or SPCA page. **All payments and clinics are simulated.**
+<p align="center">
+  <img alt="Contest: AI Fur Good" src="https://img.shields.io/badge/contest-AI_Fur_Good-f6a63a">
+  <img alt="Model runs in the browser" src="https://img.shields.io/badge/model-runs_in_your_browser-0c5a63">
+  <img alt="Languages: English, Malay, Chinese" src="https://img.shields.io/badge/languages-EN_·_BM_·_中文-8a3a1f">
+  <a href="LICENSE"><img alt="Code licence: MIT" src="https://img.shields.io/badge/code-MIT-444"></a>
+</p>
 
-中文说明：[README.zh.md](README.zh.md)
+<p align="center"><b>Neighbours who feed street cats agree on one list of cats, then share the neutering bill cat by cat.</b><br><a href="README.zh.md">中文说明</a></p>
+
+> [!NOTE]
+> An independent entry for the PetFinder.my AI Fur Good hackathon, not an official PetFinder.my or SPCA page. **All payments and clinics are simulated.**
+
+## See it work
+
+<p align="center"><img src="docs/images/en-walkthrough.gif" alt="A walk through the sample alley, from the home page to a full fund" width="300"></p>
+
+Aunty Lim and Farid feed cats in the same back lane. Some of their cats are the same cat. If nobody notices, they raise money for cats that do not exist. Oyen, the orange cat, points out the look-alikes, and people decide.
 
 ## How it works
 
-1. **Cats.** Each feeder adds one photo per cat they know.
-2. **Match.** A model in the browser finds cats that may be on two lists and asks up to 7 "same cat?" questions.
-3. **Check.** People join, split and correct the groups. Their list always beats the model's.
-4. **Fund.** Neighbours give towards the cats. A bank fee and an optional tip for the website are shown separately. The clinic, using its own link, adds an after-surgery photo before a bill is paid, and everyone who gave sees before and after.
+| 1. Add cats | 2. Same cat? | 3. Check the list | 4. Share the bill |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/en-1-home.png" alt="Home page" width="200"> | <img src="docs/images/en-2-question.png" alt="Two cat photos side by side with the buttons Same cat, Different cats and Not sure" width="200"> | <img src="docs/images/en-3-check.png" alt="The list of cats, with the uncertain ones first" width="200"> | <img src="docs/images/en-4-fund.png" alt="The fund page, where a paid cat's photo turns to colour" width="200"> |
+| Each feeder adds one photo per cat they know. | A model in the browser asks up to 7 questions about likely repeats. | People join, split and correct the groups. Their list always beats the model's. | A cat's photo turns to colour when its bill is covered. |
 
-English, Bahasa Melayu and 中文.
+The clinic, using its own link, adds an after-surgery photo before a bill is paid, and everyone who gave sees before and after. A bank fee and an optional tip for the website are shown separately.
+
+```mermaid
+flowchart LR
+  A[Feeders' photos] --> B[Find the cat<br/>YOLOX-nano]
+  B --> C[Describe the cat<br/>DINOv2-S and our layer]
+  C --> D{Same cat?<br/>people answer}
+  D --> E[One list,<br/>corrected by people]
+  E --> F[Neighbours give<br/>simulated]
+  F --> G[Clinic adds<br/>an after photo]
+  G --> H[Bill is paid<br/>simulated]
+```
 
 ## Run it
 

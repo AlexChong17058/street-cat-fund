@@ -1,4 +1,14 @@
+<p align="center"><img src="docs/images/banner-zh.png" alt="街猫绝育众筹：七只卡通猫坐在一排店屋前" width="100%"></p>
+
 # 街猫绝育众筹（AI Fur Good 参赛项目）
+
+[English](README.md)
+
+<p align="center"><img src="docs/images/zh-walkthrough.gif" alt="从首页走到凑齐费用" width="300"></p>
+
+| 1. 加猫 | 2. 同一只吗 | 3. 核对名单 | 4. 一起分担 |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/zh-1-home.png" alt="首页" width="200"> | <img src="docs/images/zh-2-question.png" alt="两张猫照片，下面是同一只、不同的猫、不确定" width="200"> | <img src="docs/images/zh-3-check.png" alt="猫的名单，不确定的排在前面" width="200"> | <img src="docs/images/zh-4-fund.png" alt="众筹页，凑齐费用的猫变成彩色" width="200"> |
 
 邻居给常喂的街猫拍照，AI 提示哪些照片可能是同一只猫，由人确认，得出猫的数量和绝育预算，再一起众筹。
 
